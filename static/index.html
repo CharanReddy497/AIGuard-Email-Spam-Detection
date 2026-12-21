@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Email Spam Detection | AIGuard</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">AI<span>Guard</span></div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/docs" target="_blank">API Docs</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="tag">MACHINE LEARNING POWERED</div>
+
+            <h1>AI Email Spam Detection</h1>
+
+            <p>
+                Protect your inbox with intelligent spam detection.
+                Analyze email messages instantly using Machine Learning.
+            </p>
+        </section>
+
+        <!-- Email Input Section -->
+        <section class="container">
+
+            <div class="input-card">
+
+                <h2>Analyze Your Email</h2>
+
+                <p>Paste your email message below.</p>
+
+                <textarea
+                    id="emailInput"
+                    placeholder="Enter your email message here..."
+                    rows="8"
+                ></textarea>
+
+                <div class="actions">
+
+                    <button
+                        id="detectBtn"
+                        type="button"
+                        onclick="detectSpam()"
+                    >
+                        Detect Spam
+                    </button>
+
+                    <button
+                        class="clear-btn"
+                        type="button"
+                        onclick="clearForm()"
+                    >
+                        Clear
+                    </button>
+
+                </div>
+
+                <p id="errorMessage"></p>
+
+            </div>
+
+            <!-- Analysis Result -->
+            <div id="resultCard" class="result-card hidden">
+
+                <h2>Analysis Result</h2>
+
+                <div
+                    id="resultStatus"
+                    class="result-status"
+                ></div>
+
+                <!-- Confidence -->
+                <div class="confidence">
+
+                    <div class="confidence-heading">
+
+                        <span>Prediction Confidence</span>
+
+                        <strong id="confidenceValue">0%</strong>
+
+                    </div>
+
+                    <div class="progress">
+
+                        <div id="confidenceBar"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Probability -->
+                <div class="probability-grid">
+
+                    <div class="probability-box">
+
+                        <h3 id="spamValue">0%</h3>
+
+                        <p>Spam Probability</p>
+
+                    </div>
+
+                    <div class="probability-box">
+
+                        <h3 id="hamValue">0%</h3>
+
+                        <p>Ham Probability</p>
+
+                    </div>
+
+                </div>
+
+                <p
+                    class="result-note"
+                    id="resultNote"
+                ></p>
+
+            </div>
+
+        </section>
+
+        <!-- Project Information -->
+        <section class="features">
+
+            <div class="feature">
+
+                <h3>98.74%</h3>
+
+                <p>Test-set accuracy</p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>33,716</h3>
+
+                <p>Training dataset emails</p>
+
+            </div>
+
+            <div class="feature">
+
+                <h3>AI / ML</h3>
+
+                <p>TF-IDF + Naive Bayes</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            AI Email Spam Detection System |
+            Built with Machine Learning
+        </p>
+
+    </footer>
+
+    <!-- JavaScript File -->
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

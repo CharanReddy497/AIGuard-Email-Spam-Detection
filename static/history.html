@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History | AIGuard</title>
+
+    <link rel="stylesheet" href="/static/history.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            <span>AIGuard</span>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/history-page" class="active">History</a>
+            <a href="/docs" target="_blank">API Docs</a>
+        </nav>
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+            <p class="eyebrow">EMAIL SECURITY DASHBOARD</p>
+
+            <h1>Prediction History</h1>
+
+            <p>
+                Track and review all previously analyzed email messages.
+            </p>
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">✉</div>
+                <p>Total Emails Analyzed</p>
+                <h2 id="totalEmails">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">⚠</div>
+                <p>Spam Emails Detected</p>
+                <h2 id="spamEmails">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Legitimate Emails</p>
+                <h2 id="hamEmails">0</h2>
+            </div>
+
+        </section>
+
+
+        <!-- History Table -->
+        <section class="history-card">
+
+            <div class="history-heading">
+                <div>
+                    <h2>Email Analysis Records</h2>
+                    <p>Previously analyzed email messages</p>
+                </div>
+
+                <button class="refresh-btn" onclick="loadHistory()">
+                    ↻ Refresh
+                </button>
+            </div>
+
+
+            <!-- Search and Filter -->
+            <div class="toolbar">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search email messages..."
+                    oninput="filterHistory()"
+                >
+
+                <select id="filterSelect" onchange="filterHistory()">
+                    <option value="ALL">All Emails</option>
+                    <option value="SPAM">Spam Only</option>
+                    <option value="HAM">Legitimate Only</option>
+                </select>
+
+            </div>
+
+
+            <!-- Table -->
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email Message</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Loading prediction history...
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+
+            <p id="recordCount" class="record-count">
+                Loading records...
+            </p>
+
+            <p id="errorMessage" class="error-message"></p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        AIGuard | AI Email Spam Detection System
+        <p>Powered by Machine Learning</p>
+    </footer>
+
+
+    <script src="/static/history.js"></script>
+
+</body>
+</html>

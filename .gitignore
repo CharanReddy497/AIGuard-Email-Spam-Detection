@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/prediction_history.db
+data/emails.csv
+data/processed_emails.csv
